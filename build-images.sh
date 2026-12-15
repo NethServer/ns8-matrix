@@ -19,7 +19,7 @@ synapse_image="ghcr.io/element-hq/synapse:v1.165.0"
 element_image="ghcr.io/element-hq/element-web:v1.12.35"
 cinny_image="ghcr.io/cinnyapp/cinny:v4.12.8"
 m2a_image="ghcr.io/nethesis/matrix2acrobits:0.0.4"
-livekit_image="docker.io/livekit/livekit-server:v1.13.11"
+livekit_image="docker.io/livekit/livekit-server:v1.14.0"
 lk_jwt_image="ghcr.io/element-hq/lk-jwt-service:0.10.0"
 
 # Create a new empty container image
