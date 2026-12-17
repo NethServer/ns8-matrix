@@ -47,9 +47,9 @@ except:
         'bind_password': 'invalid',
     }
 
-# Synapse runs in a pod: the node loopback is the pod gateway, see matrix.service
+# The pod cannot reach the node loopback: use the node VPN address
 if is_node_loopback(odom['host']):
-    odom['host'] = '10.0.2.2'
+    odom['host'] = 'cluster-localnode'
 
 tmpfile = "ldap.env." + str(os.getpid())
 

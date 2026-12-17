@@ -31,7 +31,7 @@ flowchart LR
         LK["LiveKit<br/>host network"]
         J -- "OpenID check" --> T
         LK -- "webhook" --> J
-        S -- "10.0.2.2, node loopback" --> L[LDAP proxy]
+        S -- "cluster-localnode" --> L[LDAP proxy]
         S --> SM[Cluster smarthost]
     end
     U -. "call media<br/>7882/udp, 7881/tcp, 3478/udp" .-> LK

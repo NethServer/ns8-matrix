@@ -18,12 +18,12 @@ Restart=always
 TimeoutStopSec=70
 ExecStartPre=/bin/rm -f %t/matrix.pid %t/matrix.pod-id
 # The pod gets its own address, so it still reaches the node's own IP (same-node NethVoice or
-# smarthost). --map-gw makes the gateway 10.0.2.2 lead to the node loopback, where ldapproxy listens.
+# smarthost). Node services like ldapproxy are reached at cluster-localnode.
 # Ports are published even for disabled clients: they are fixed when the pod is created.
 ExecStartPre=/usr/bin/podman pod create --infra-conmon-pidfile %t/matrix.pid \
     --pod-id-file %t/matrix.pod-id \
     --name matrix \
-    --network=pasta:-a,10.0.2.100,-n,24,-g,10.0.2.2,--map-gw \
+    --network=pasta:-a,10.0.2.100,-n,24,-g,10.0.2.2 \
     --publish 127.0.0.1:${SYNAPSE_PORT}:${SYNAPSE_PORT} \
     --publish 127.0.0.1:${ELEMENT_WEB_PORT}:8080 \
     --publish 127.0.0.1:${CINNY_PORT}:80 \

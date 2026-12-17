@@ -57,7 +57,7 @@ buildah config --entrypoint=/ \
     --label="org.nethserver.rootfull=0" \
     --label="org.nethserver.max-per-node=1" \
     --label="org.nethserver.images=${postgres_image} ${synapse_image} ${element_image} ${cinny_image} ${m2a_image} ${livekit_image} ${lk_jwt_image}" \
-    --label="org.nethserver.min-core=3.20.1" \
+    --label="org.nethserver.min-core=3.24.0" \
     "${container}"
 # Commit the image
 buildah commit "${container}" "${repobase}/${reponame}"
