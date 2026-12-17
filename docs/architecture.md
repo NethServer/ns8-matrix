@@ -19,9 +19,9 @@ The pod publishes these ports on 127.0.0.1 of the node:
 | lk-jwt-service | `LK_JWT_PORT` | `127.0.0.1:LK_JWT_PORT` |
 
 The pod uses pasta with its own address, `10.0.2.100`. It keeps reaching the node IP, so a
-NethVoice or a smarthost on the same node still answers. `--map-gw` makes the gateway
-`10.0.2.2` lead to the node loopback. `discover-ldap` and `discover-smarthost` write `10.0.2.2`
-when the user domain or the smarthost resolves to a loopback address on the node.
+NethVoice or a smarthost on the same node still answers. The node loopback is not exposed to
+the pod. `discover-ldap` and `discover-smarthost` write `cluster-localnode`, the node VPN
+address, when the user domain or the smarthost resolves to a loopback address on the node.
 
 The pod publishes the Element, Cinny and matrix2acrobits ports even when these services are
 off, because publishing is fixed when the pod is created. The Element image runs as a
