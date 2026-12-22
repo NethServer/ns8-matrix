@@ -44,7 +44,7 @@ buildah run \
     --env="VUE_APP_ELEMENT_VERSION=${element_image##*:v}" \
     --env="VUE_APP_CINNY_VERSION=${cinny_image##*:v}" \
     nodebuilder-matrix \
-    sh -c "yarn install && yarn build"
+    sh -c "yarn install --immutable && yarn build"
 
 # Add imageroot directory to the container image
 buildah add "${container}" imageroot /imageroot
